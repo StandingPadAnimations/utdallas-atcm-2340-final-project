@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://dvgefd01i8xvj"]
+
+[ext_resource type="Script" uid="uid://caf4vyttlvikn" path="res://switcher.gd" id="1_xot4b"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_isbrc"]
+
+[node name="Switcher" type="Area2D"]
+collision_layer = 8
+collision_mask = 4
+script = ExtResource("1_xot4b")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_isbrc")
+debug_color = Color(0.761062, 0.443155, 0.243135, 0.42)

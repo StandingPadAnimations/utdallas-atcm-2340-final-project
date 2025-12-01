@@ -1,0 +1,8 @@
+[gd_resource type="Theme" format=3 uid="uid://dd7dn2uqwbs71"]
+
+[resource]
+default_font_size = 0
+Label/colors/font_color = Color(0, 0, 0, 1)
+LineEdit/colors/font_color = Color(0, 0, 0, 1)
+TextEdit/colors/caret_color = Color(0, 0, 0, 1)
+TextEdit/colors/font_color = Color(0, 0, 0, 1)

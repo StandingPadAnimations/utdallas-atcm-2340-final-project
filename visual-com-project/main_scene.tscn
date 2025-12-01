@@ -1,0 +1,140 @@
+[gd_scene load_steps=16 format=3 uid="uid://dx3pc2xxpbeng"]
+
+[ext_resource type="Texture2D" uid="uid://i2tmgum76ii1" path="res://Constructed-Comic-Final.webp" id="1_0f027"]
+[ext_resource type="Script" uid="uid://b6nry7521actq" path="res://camera.gd" id="2_2c62f"]
+[ext_resource type="PackedScene" uid="uid://dvgefd01i8xvj" path="res://switcher.tscn" id="3_d5x1h"]
+[ext_resource type="PackedScene" uid="uid://b5ivfbrjjygis" path="res://direction_switch.tscn" id="3_gyfs4"]
+[ext_resource type="Theme" uid="uid://dd7dn2uqwbs71" path="res://game_theme.tres" id="5_8mm7a"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2c62f"]
+size = Vector2(2188, 6744)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gyfs4"]
+size = Vector2(1557, 6097)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d5x1h"]
+size = Vector2(1503, 7499)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8mm7a"]
+size = Vector2(748, 2249)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hq1ik"]
+size = Vector2(1498, 4499)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nfk4m"]
+size = Vector2(88, 1341)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_66tet"]
+size = Vector2(6077, 100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7ycvg"]
+size = Vector2(2731, 105.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wr18j"]
+size = Vector2(1521, 640)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8mm7a"]
+radius = 370.0
+
+[node name="Main Scene" type="Node2D"]
+
+[node name="background" type="Sprite2D" parent="."]
+position = Vector2(3349, 1120)
+texture = ExtResource("1_0f027")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="background"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="background/StaticBody2D"]
+position = Vector2(-1156, 371)
+shape = SubResource("RectangleShape2D_2c62f")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="background/StaticBody2D"]
+position = Vector2(720.5, 703.5)
+shape = SubResource("RectangleShape2D_gyfs4")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="background/StaticBody2D"]
+position = Vector2(2998.5, 0.5)
+shape = SubResource("RectangleShape2D_d5x1h")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="background/StaticBody2D"]
+position = Vector2(-3375, -2624.5)
+shape = SubResource("RectangleShape2D_8mm7a")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="background/StaticBody2D"]
+position = Vector2(-3000, 1498.5)
+shape = SubResource("RectangleShape2D_hq1ik")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="background/StaticBody2D"]
+position = Vector2(-3805, -1178)
+shape = SubResource("RectangleShape2D_nfk4m")
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="background/StaticBody2D"]
+position = Vector2(-182, -3812)
+shape = SubResource("RectangleShape2D_66tet")
+
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="background/StaticBody2D"]
+position = Vector2(1781, 3800.25)
+shape = SubResource("RectangleShape2D_7ycvg")
+
+[node name="CollisionShape2D9" type="CollisionShape2D" parent="background/StaticBody2D"]
+position = Vector2(1485.5, -3426)
+shape = SubResource("RectangleShape2D_wr18j")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." node_paths=PackedStringArray("sprite", "camera")]
+position = Vector2(-25, 0)
+collision_layer = 2
+script = ExtResource("2_2c62f")
+sprite = NodePath("camera")
+camera = NodePath("camera/Camera2D")
+
+[node name="switcher" parent="CharacterBody2D" instance=ExtResource("3_d5x1h")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
+shape = SubResource("CircleShape2D_8mm7a")
+debug_color = Color(0.719974, 0.278115, 0.96282, 0.42)
+
+[node name="camera" type="Sprite2D" parent="CharacterBody2D"]
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D/camera"]
+zoom = Vector2(2, 2)
+
+[node name="Initial" parent="." instance=ExtResource("3_gyfs4")]
+position = Vector2(813, 6)
+direction = Vector2(0, -1)
+previous_direction = Vector2(1, 0)
+
+[node name="First" parent="." instance=ExtResource("3_gyfs4")]
+position = Vector2(1, -9)
+direction = Vector2(1, 0)
+previous_direction = Vector2(1, 0)
+
+[node name="Second" parent="." instance=ExtResource("3_gyfs4")]
+position = Vector2(717, -2362)
+direction = Vector2(1, 0)
+previous_direction = Vector2(0, -1)
+
+[node name="Third" parent="." instance=ExtResource("3_gyfs4")]
+position = Vector2(3784, -2328)
+direction = Vector2(0, 1)
+previous_direction = Vector2(1, 0)
+
+[node name="Fourth" parent="." instance=ExtResource("3_gyfs4")]
+position = Vector2(3641, -1544)
+direction = Vector2(1, 0)
+previous_direction = Vector2(0, 1)
+
+[node name="Fifth" parent="." instance=ExtResource("3_gyfs4")]
+position = Vector2(5310, -1615)
+direction = Vector2(0, 1)
+previous_direction = Vector2(1, 0)
+
+[node name="RichTextLabel" type="Label" parent="."]
+offset_left = -397.0
+offset_top = 269.0
+offset_right = -20.0
+offset_bottom = 370.0
+theme = ExtResource("5_8mm7a")
+text = "Right Arrow (or D) - Move Forward
+Left Arrow (or A) - Move Backward
+Up Arrow (or Shift +) - Zoom In
+Down Arrow (or Shift -) - Zoom Out"

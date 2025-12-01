@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://b5ivfbrjjygis"]
+
+[ext_resource type="Script" uid="uid://h2ucws1hawpj" path="res://direction_switch.gd" id="1_rtli3"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rtli3"]
+radius = 100.0
+
+[node name="DirectionSwitch" type="Area2D"]
+collision_layer = 4
+collision_mask = 8
+script = ExtResource("1_rtli3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_rtli3")
+debug_color = Color(0.328704, 0.615797, 0.286111, 0.42)
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
